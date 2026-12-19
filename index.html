@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Buzón de Santa // S.A.N.T.A.-OS 2026</title>
+  <meta
+    name="description"
+    content="Buzón navideño futurista y tecnológico con personalidad única S.A.N.T.A.-OS, integración con Firebase Cloud Firestore y soporte opcional para Google Gemini API."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Capas atmosféricas: nieve cuántica, aurora boreal y retícula polar -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="aurora-layer" aria-hidden="true"></div>
+  <div class="cyber-grid" aria-hidden="true"></div>
+
+  <!-- Guirnalda superior de fibra óptica navideña -->
+  <div class="lights-garland" aria-hidden="true">
+    <ul class="lights-wire">
+      <li class="bulb bulb--cyan"></li>
+      <li class="bulb bulb--crimson"></li>
+      <li class="bulb bulb--emerald"></li>
+      <li class="bulb bulb--gold"></li>
+      <li class="bulb bulb--cyan"></li>
+      <li class="bulb bulb--crimson"></li>
+      <li class="bulb bulb--emerald"></li>
+      <li class="bulb bulb--gold"></li>
+      <li class="bulb bulb--cyan"></li>
+      <li class="bulb bulb--crimson"></li>
+      <li class="bulb bulb--emerald"></li>
+      <li class="bulb bulb--gold"></li>
+      <li class="bulb bulb--cyan"></li>
+      <li class="bulb bulb--crimson"></li>
+      <li class="bulb bulb--emerald"></li>
+      <li class="bulb bulb--gold"></li>
+      <li class="bulb bulb--cyan"></li>
+      <li class="bulb bulb--crimson"></li>
+    </ul>
+  </div>
+
+  <div class="page-shell">
+    <!-- Barra superior de telemetría y acciones -->
+    <nav class="hud-bar" aria-label="Estado del sistema y configuración">
+      <div class="hud-bar__status">
+        <span id="db-status-pill" class="hud-pill hud-pill--warn">
+          <span class="hud-dot" aria-hidden="true"></span>
+          <span id="db-status-text">DB: Modo demo local</span>
+        </span>
+        <span id="ai-status-pill" class="hud-pill hud-pill--cyan">
+          <span class="hud-dot" aria-hidden="true"></span>
+          <span id="ai-status-text">IA: S.A.N.T.A.-OS Local</span>
+        </span>
+      </div>
+      <div class="hud-bar__actions">
+        <button type="button" id="open-prompt-btn" class="hud-btn">
+          <span aria-hidden="true">🧠</span>
+          <span>System Prompt</span>
+        </button>
+        <button type="button" id="open-config-btn" class="hud-btn hud-btn--accent">
+          <span aria-hidden="true">⚙️</span>
+          <span>Nube / IA</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Encabezado principal futurista -->
+    <header class="hero">
+      <div class="hero__badge">
+        <span class="hero__pulse" aria-hidden="true"></span>
+        <span>ESTACIÓN ORBITAL POLO NORTE · ENLACE CUÁNTICO 2026</span>
+      </div>
+
+      <div class="hero__brand">
+        <div class="hero__emblem-wrap" aria-hidden="true">
+          <svg class="hero__emblem" viewBox="0 0 110 110" width="92" height="92">
+            <defs>
+              <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6ff7ff" />
+                <stop offset="100%" stop-color="#2ef29b" />
+              </linearGradient>
+              <linearGradient id="cyberCrimson" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ff4d6d" />
+                <stop offset="100%" stop-color="#8b102f" />
+              </linearGradient>
+              <linearGradient id="quantumGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff0a8" />
+                <stop offset="50%" stop-color="#ffd166" />
+                <stop offset="100%" stop-color="#d98b16" />
+              </linearGradient>
+              <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.6" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Órbita holográfica -->
+            <ellipse cx="55" cy="56" rx="48" ry="18" fill="none" stroke="url(#neonCyan)" stroke-width="1.6" stroke-dasharray="6 4" opacity="0.7" transform="rotate(-14 55 56)" />
+            <circle cx="14" cy="64" r="3" fill="#ffd166" filter="url(#glowSoft)" />
+            <circle cx="96" cy="46" r="2.6" fill="#38f2ff" filter="url(#glowSoft)" />
+            <!-- Pedestal -->
+            <rect x="49" y="66" width="12" height="24" rx="2" fill="#10253f" stroke="url(#neonCyan)" stroke-width="1.4" />
+            <rect x="37" y="88" width="36" height="8" rx="4" fill="url(#quantumGold)" />
+            <!-- Cuerpo del ciber-buzón -->
+            <path d="M27 42 C27 22, 83 22, 83 42 L83 66 C83 69, 80 72, 77 72 L33 72 C30 72, 27 69, 27 66 Z" fill="url(#cyberCrimson)" stroke="url(#quantumGold)" stroke-width="2.4" />
+            <!-- Visor holográfico -->
+            <rect x="36" y="45" width="38" height="9" rx="4.5" fill="#061224" stroke="url(#neonCyan)" stroke-width="1.6" />
+            <line x1="42" y1="49.5" x2="68" y2="49.5" stroke="#38f2ff" stroke-width="2" stroke-linecap="round" filter="url(#glowSoft)" />
+            <!-- Carta holográfica flotando -->
+            <g transform="rotate(-5 55 36)">
+              <rect x="40" y="29" width="30" height="16" rx="2.5" fill="#e8fbff" stroke="#38f2ff" stroke-width="1.5" />
+              <polyline points="41,30 55,39 69,30" fill="none" stroke="#0c4a6e" stroke-width="1.4" />
+              <circle cx="55" cy="38" r="2.8" fill="#ff3b5c" />
+            </g>
+            <!-- Casquete de nieve cristalina -->
+            <path d="M26 42 C32 23, 78 23, 84 42 C77 37, 69 42, 62 38 C55 34, 48 42, 40 38 C34 35, 29 42, 26 42 Z" fill="#f0fdff" opacity="0.92" />
+            <!-- Nodos luminosos -->
+            <circle cx="38" cy="62" r="2.4" fill="#2ef29b" filter="url(#glowSoft)" />
+            <circle cx="46" cy="62" r="2.4" fill="#ffd166" />
+            <circle cx="71" cy="61" r="3" fill="#38f2ff" opacity="0.85" />
+          </svg>
+        </div>
+
+        <div class="hero__copy">
+          <h1 class="hero__title">EL BUZÓN DE SANTA</h1>
+          <p class="hero__subtitle">
+            Transmite tu deseo por canal encriptado a <strong>S.A.N.T.A.-OS</strong> (Unidad Neural Claus-9) y resguárdalo en tiempo real en la nube.
+          </p>
+        </div>
+      </div>
+
+      <div class="telemetry-strip" aria-label="Telemetría del Polo Norte">
+        <div class="telemetry-chip">
+          <span class="telemetry-chip__label">UNIDAD</span>
+          <span class="telemetry-chip__value">CLAUS-9 // AURORA</span>
+        </div>
+        <div class="telemetry-chip">
+          <span class="telemetry-chip__label">PROTOCOLO</span>
+          <span class="telemetry-chip__value">NPQ-TLS 2026</span>
+        </div>
+        <div class="telemetry-chip">
+          <span class="telemetry-chip__label">RELOJ POLAR</span>
+          <span id="polar-clock" class="telemetry-chip__value">--:--:--</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- PANEL PRINCIPAL: Transmisión, vuelo cuántico y respuesta de S.A.N.T.A.-OS -->
+      <section class="card card--terminal" aria-labelledby="form-heading">
+        <div class="cyber-stripe" aria-hidden="true"></div>
+
+        <!-- Estado 1: Formulario -->
+        <div id="compose-stage" class="stage">
+          <div class="card__header">
+            <div>
+              <span class="eyebrow">TRANSMISIÓN DIRECTA · CANAL HOLOGRÁFICO</span>
+              <h2 id="form-heading" class="card__title">Redacta tu Carta Cuántica</h2>
+            </div>
+            <div class="holo-stamp" aria-hidden="true">
+              <span class="holo-stamp__icon">✦</span>
+              <span class="holo-stamp__code">25·DIC</span>
+              <span class="holo-stamp__year">2026</span>
+            </div>
+          </div>
+
+          <form id="santa-form" class="letter-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="sender-name" class="field__label">
+                  Identidad del remitente <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="sender-name"
+                  name="name"
+                  type="text"
+                  class="field__input"
+                  placeholder="Ej. Andrés Menjura"
+                  maxlength="60"
+                  autocomplete="name"
+                  required
+                />
+                <p id="name-error" class="field__error" role="alert" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="sender-country" class="field__label">
+                  Nodo de origen (País) <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="sender-country"
+                  name="country"
+                  type="text"
+                  list="countries-list"
+                  class="field__input"
+                  placeholder="Ej. Colombia, México..."
+                  maxlength="60"
+                  autocomplete="country-name"
+                  required
+                />
+                <datalist id="countries-list">
+                  <option value="Argentina"></option>
+                  <option value="Bolivia"></option>
+                  <option value="Chile"></option>
+                  <option value="Colombia"></option>
+                  <option value="Costa Rica"></option>
+                  <option value="Cuba"></option>
+                  <option value="Ecuador"></option>
+                  <option value="El Salvador"></option>
+                  <option value="España"></option>
+                  <option value="Estados Unidos"></option>
+                  <option value="Guatemala"></option>
+                  <option value="Honduras"></option>
+                  <option value="México"></option>
+                  <option value="Nicaragua"></option>
+                  <option value="Panamá"></option>
+                  <option value="Paraguay"></option>
+                  <option value="Perú"></option>
+                  <option value="Puerto Rico"></option>
+                  <option value="República Dominicana"></option>
+                  <option value="Uruguay"></option>
+                  <option value="Venezuela"></option>
+                </datalist>
+                <p id="country-error" class="field__error" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="wish-category" class="field__label">Categoría del deseo</label>
+                <select id="wish-category" name="category" class="field__select">
+                  <option value="tecnologia">⚡ Tecnología y Gadgets</option>
+                  <option value="aventura">🛸 Aventuras y Viajes</option>
+                  <option value="familia">💙 Familia y Cariño</option>
+                  <option value="creatividad">✨ Arte y Creatividad</option>
+                  <option value="bienestar">🌌 Paz y Bienestar</option>
+                  <option value="sorpresa" selected>🎁 Sorpresa Navideña</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <span class="field__label">Prioridad de enlace</span>
+                <div class="priority-toggle" role="radiogroup" aria-label="Prioridad de enlace">
+                  <label class="priority-option">
+                    <input type="radio" name="priority" value="normal" checked />
+                    <span>Estándar</span>
+                  </label>
+                  <label class="priority-option priority-option--gold">
+                    <input type="radio" name="priority" value="estrella_polar" />
+                    <span>★ Estrella Polar</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field__label-row">
+                <label for="letter-message" class="field__label">
+                  Mensaje o deseo para S.A.N.T.A.-OS <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <span id="char-counter" class="char-counter" aria-live="polite">0 / 600</span>
+              </div>
+              <textarea
+                id="letter-message"
+                name="message"
+                class="field__textarea"
+                rows="5"
+                maxlength="600"
+                placeholder="Querido S.A.N.T.A.-OS, este año aprendí mucho y mi mayor deseo para esta Navidad es..."
+                required
+              ></textarea>
+              <p id="message-error" class="field__error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-footer">
+              <p id="form-storage-note" class="form-note">
+                <span aria-hidden="true">🔒</span>
+                Configura Firebase Firestore en <strong>Nube / IA</strong> para sincronizar las cartas en la nube.
+              </p>
+              <button type="submit" id="send-btn" class="btn btn--primary">
+                <span class="btn__icon" aria-hidden="true">🚀</span>
+                <span>Transmitir al Polo Norte</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Estado 2: Animación de transmisión orbital -->
+        <div id="sending-stage" class="stage sending-stage" hidden aria-live="polite">
+          <div class="orbital-scene" aria-hidden="true">
+            <span class="scene-star scene-star--1">✦</span>
+            <span class="scene-star scene-star--2">★</span>
+            <span class="scene-star scene-star--3">✧</span>
+            <span class="scene-star scene-star--4">✦</span>
+
+            <!-- Estación Orbital Polo Norte -->
+            <div class="orbital-station">
+              <svg viewBox="0 0 130 118" class="station-svg">
+                <!-- Montañas holográficas -->
+                <polygon points="6,108 38,52 70,108" fill="rgba(56,242,255,0.14)" stroke="#38f2ff" stroke-width="1.2" />
+                <polygon points="48,108 86,38 124,108" fill="rgba(46,242,155,0.14)" stroke="#2ef29b" stroke-width="1.2" />
+                <!-- Domo del Taller Cuántico -->
+                <path d="M40 94 A28 24 0 0 1 96 94 Z" fill="rgba(8,30,52,0.92)" stroke="#ffd166" stroke-width="1.8" />
+                <line x1="68" y1="54" x2="68" y2="70" stroke="#38f2ff" stroke-width="2" />
+                <circle cx="68" cy="52" r="4" fill="#ff3b5c" />
+                <circle cx="68" cy="52" r="9" fill="none" stroke="rgba(255,59,92,0.45)" stroke-width="1.4" />
+                <!-- Ventanas iluminadas -->
+                <rect x="52" y="81" width="7" height="6" rx="1" fill="#38f2ff" />
+                <rect x="64" y="81" width="8" height="6" rx="1" fill="#ffd166" />
+                <rect x="77" y="81" width="7" height="6" rx="1" fill="#2ef29b" />
+                <!-- Plataforma -->
+                <rect x="6" y="94" width="118" height="10" rx="3" fill="#07182b" stroke="#38f2ff" stroke-width="1" />
+                <text x="65" y="101.5" text-anchor="middle" font-size="6.2" font-family="monospace" fill="#9ef7ff">CLAUS-9 // ORBITAL</text>
+              </svg>
+            </div>
+
+            <!-- Trayectoria láser -->
+            <svg viewBox="0 0 340 160" class="flight-arc">
+              <path
+                d="M 28 130 Q 170 16 286 58"
+                fill="none"
+                stroke="rgba(56, 242, 255, 0.55)"
+                stroke-width="2"
+                stroke-dasharray="6 5"
+              />
+            </svg>
+
+            <!-- Cápsula / sobre cuántico volador -->
+            <div class="flying-capsule">
+              <div class="capsule-body">
+                <div class="capsule-flap"></div>
+                <div class="capsule-core">✦</div>
+              </div>
+              <div class="quantum-trail">
+                <span>⚡</span>
+                <span>•</span>
+                <span>✦</span>
+                <span>•</span>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sending-stage__title">Transmitiendo paquete navideño...</h3>
+          <p id="sending-status-text" class="sending-stage__status">
+            Encriptando carta con protocolo NPQ-TLS...
+          </p>
+          <div class="progress-track" aria-hidden="true">
+            <div id="sending-progress" class="progress-fill"></div>
+          </div>
+          <div id="telemetry-log" class="telemetry-log" aria-hidden="true"></div>
+        </div>
+
+        <!-- Estado 3: Respuesta holográfica de S.A.N.T.A.-OS -->
+        <div id="confirmation-stage" class="stage confirmation-stage" hidden aria-live="polite">
+          <div class="holo-seal" aria-hidden="true">
+            <span class="holo-seal__ring">
+              <span>🎅</span>
+            </span>
+          </div>
+
+          <span id="confirmation-engine-tag" class="confirmation-tag">
+            RESPUESTA OFICIAL · S.A.N.T.A.-OS
+          </span>
+          <h2 id="santa-greeting" class="confirmation-title">¡Ho, ho, hertz!</h2>
+          <p id="santa-message" class="confirmation-text"></p>
+
+          <div class="response-meta-grid">
+            <div class="meta-box">
+              <span class="meta-box__label">Módulo asignado</span>
+              <span id="meta-unit" class="meta-box__value">-</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-box__label">Bahía de trineo</span>
+              <span id="meta-bay" class="meta-box__value">-</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-box__label">Ventana estimada</span>
+              <span id="meta-eta" class="meta-box__value">-</span>
+            </div>
+          </div>
+
+          <blockquote id="confirmed-excerpt" class="confirmed-excerpt"></blockquote>
+
+          <div class="confirmation-stamp-row">
+            <span id="confirmation-stamp" class="confirmation-stamp"></span>
+            <span id="confirmation-db-badge" class="confirmation-db-badge"></span>
+          </div>
+
+          <div class="confirmation-actions">
+            <button type="button" id="copy-receipt-btn" class="btn btn--ghost-outline">
+              <span aria-hidden="true">📋</span>
+              <span>Copiar comprobante</span>
+            </button>
+            <button type="button" id="write-another-btn" class="btn btn--secondary">
+              <span aria-hidden="true">✍️</span>
+              <span>Transmitir otra carta</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL DERECHO: Consola de administración en la nube -->
+      <aside class="card card--inbox" aria-labelledby="recent-heading">
+        <div class="inbox-header">
+          <div>
+            <span id="inbox-eyebrow" class="eyebrow eyebrow--gold">REGISTRO EN TIEMPO REAL · LOCAL</span>
+            <h2 id="recent-heading" class="card__title">Archivo de Cartas</h2>
+          </div>
+          <div class="inbox-controls">
+            <span id="letters-count" class="count-pill" aria-live="polite">0 cartas</span>
+            <button
+              type="button"
+              id="export-json-btn"
+              class="btn-mini"
+              hidden
+              title="Descargar archivo de cartas en formato JSON"
+            >
+              Exportar
+            </button>
+            <button
+              type="button"
+              id="clear-all-btn"
+              class="btn-mini btn-mini--subtle"
+              hidden
+              title="Borrar todas las cartas guardadas"
+            >
+              Vaciar
+            </button>
+          </div>
+        </div>
+
+        <!-- Mini métricas de estado -->
+        <div id="status-stats" class="status-stats" aria-label="Resumen por estado">
+          <div class="stat-tile">
+            <span id="stat-recibida" class="stat-tile__num">0</span>
+            <span class="stat-tile__lbl">Recibidas</span>
+          </div>
+          <div class="stat-tile">
+            <span id="stat-taller" class="stat-tile__num">0</span>
+            <span class="stat-tile__lbl">En taller</span>
+          </div>
+          <div class="stat-tile">
+            <span id="stat-lista" class="stat-tile__num">0</span>
+            <span class="stat-tile__lbl">Listas</span>
+          </div>
+        </div>
+
+        <!-- Buscador y filtros de estado -->
+        <div class="inbox-toolbar">
+          <input
+            id="search-input"
+            type="search"
+            class="search-input"
+            placeholder="Buscar por nombre, país o código..."
+            aria-label="Buscar cartas"
+          />
+          <div class="filter-chips" role="tablist" aria-label="Filtrar por estado">
+            <button type="button" class="filter-chip is-active" data-filter="todas" role="tab" aria-selected="true">Todas</button>
+            <button type="button" class="filter-chip" data-filter="recibida" role="tab" aria-selected="false">Recibidas</button>
+            <button type="button" class="filter-chip" data-filter="en_taller" role="tab" aria-selected="false">En taller</button>
+            <button type="button" class="filter-chip" data-filter="lista" role="tab" aria-selected="false">Listas</button>
+          </div>
+        </div>
+
+        <!-- Confirmación inline para vaciar historial -->
+        <div id="clear-confirm-bar" class="clear-confirm-bar" hidden>
+          <span>¿Eliminar todas las cartas de este registro?</span>
+          <div class="clear-confirm-bar__actions">
+            <button type="button" id="confirm-clear-btn" class="btn-mini btn-mini--danger">Sí, borrar</button>
+            <button type="button" id="cancel-clear-btn" class="btn-mini">Cancelar</button>
+          </div>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-state__icon" aria-hidden="true">📡</div>
+          <h3 id="empty-state-title" class="empty-state__title">Sin transmisiones en cola</h3>
+          <p id="empty-state-text" class="empty-state__text">
+            Envía tu primera carta cuántica o carga dos ejemplos para probar la administración del taller.
+          </p>
+          <button type="button" id="seed-demo-btn" class="btn-mini btn-mini--cyan">
+            Cargar cartas de ejemplo
+          </button>
+        </div>
+
+        <ul id="letters-list" class="letters-list" aria-live="polite"></ul>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>El Buzón de Santa // S.A.N.T.A.-OS</strong> · Navidad Futurista 2026 ·
+        Reto <em>12 días con Gemini</em> de Código Facilito powered by Google.
+      </p>
+    </footer>
+  </div>
+
+  <!-- MODAL 1: System Prompt -->
+  <div id="prompt-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="prompt-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">IDENTIDAD DE IA · CLAUS-9</span>
+          <h2 id="prompt-modal-title" class="modal-title">System Prompt de S.A.N.T.A.-OS</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="prompt-modal" aria-label="Cerrar ventana">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-lead">
+          Este prompt define la personalidad, tono, reglas de seguridad y formato de respuesta del Santa futurista de este proyecto. También está disponible en <code>SYSTEM_PROMPT.md</code>.
+        </p>
+        <pre id="system-prompt-pre" class="code-box"></pre>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="copy-prompt-btn" class="btn btn--primary">
+          <span aria-hidden="true">📋</span>
+          <span>Copiar System Prompt</span>
+        </button>
+        <button type="button" class="btn btn--ghost-outline" data-close-modal="prompt-modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Configuración de Nube (Firestore) e IA (Gemini) -->
+  <div id="config-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="config-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow eyebrow--gold">INTEGRACIÓN CLOUD & GEMINI</span>
+          <h2 id="config-modal-title" class="modal-title">Conectar Cloud Firestore y Gemini</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="config-modal" aria-label="Cerrar ventana">×</button>
+      </div>
+      <div class="modal-body modal-body--stack">
+        <section class="config-section">
+          <h3 class="config-section__title">1. Base de datos en la nube (Firebase Cloud Firestore)</h3>
+          <p class="config-section__desc">
+            Para producción, edita <code>firebase-config.js</code> antes de desplegar. Para probar ahora mismo en tu navegador, pega el JSON de configuración web de tu proyecto Firebase:
+          </p>
+          <textarea
+            id="firebase-json-input"
+            class="field__textarea field__textarea--mono"
+            rows="6"
+            placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'
+          ></textarea>
+          <div class="config-section__actions">
+            <button type="button" id="save-firebase-btn" class="btn-mini btn-mini--cyan">Conectar Firestore</button>
+            <button type="button" id="reset-firebase-btn" class="btn-mini">Volver a modo local</button>
+            <span id="firebase-config-status" class="inline-status"></span>
+          </div>
+        </section>
+
+        <section class="config-section">
+          <h3 class="config-section__title">2. Respuestas en vivo con Google Gemini API (Opcional)</h3>
+          <p class="config-section__desc">
+            Si agregas tu API key aquí, se guarda <strong>únicamente en tu navegador</strong> (localStorage) y nunca se sube a GitHub. En producción pública, usa un backend/Cloud Function para proteger tu llave.
+          </p>
+          <div class="form-row">
+            <div class="field">
+              <label for="gemini-key-input" class="field__label">Gemini API Key</label>
+              <input
+                id="gemini-key-input"
+                type="password"
+                class="field__input"
+                placeholder="AIza..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="field">
+              <label for="gemini-model-input" class="field__label">Modelo Gemini</label>
+              <input
+                id="gemini-model-input"
+                type="text"
+                class="field__input"
+                value="gemini-flash-latest"
+              />
+            </div>
+          </div>
+          <div class="config-section__actions">
+            <button type="button" id="save-gemini-btn" class="btn-mini btn-mini--cyan">Guardar Gemini en navegador</button>
+            <button type="button" id="clear-gemini-btn" class="btn-mini">Quitar key</button>
+            <span id="gemini-config-status" class="inline-status"></span>
+          </div>
+        </section>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--ghost-outline" data-close-modal="config-modal">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de notificaciones toast -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
